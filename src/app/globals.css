@@ -6,21 +6,59 @@
 }
 
 @theme inline {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 776px;
+  --breakpoint-lg: 992px ;
+  --breakpoint-xl: 1170px ;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --font-orb: var(--sans-serif);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.container{
+    margin: auto;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.dive {
+  height: 776px;
+  background-image: url("../../public/dive.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
+
+@layer components {
+  .line_left {
+    @apply before:content-[''] before:absolute before:-left-0.5 before:h-full before:w-0.5 before:bg-linear-to-b before:from-[#E03609] before:to-[#F0B71F] z-1000;
+  }
+
+  .line_right {
+    @apply after:content-[''] after:absolute after:-right-0.5 after:h-full after:w-0.5 after:bg-linear-to-t after:from-[#E03609] after:to-[#F0B71F] z-1000;
+  }
+
+  .gradient-text {
+    /*color: #000080;
+    */background: linear-gradient(to right, rgb(203, 77, 15), rgba(208, 205, 35, 0.878));
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -o-text-fill-color: transparent;
+    -ms-text-fill-color: transparent;
+    -moz-text-fill-color: transparent;
+    text-fill-color: transparent;
+    color: transparent;
+    transform: translate(10px);
+    transition: all linear 0.3s;
+    -webkit-transform: translate(10px);
+    -moz-transform: translate(10px);
+    -ms-transform: translate(10px);
+    -o-transform: translate(10px);
+    -webkit-transition: all linear 0.3s;
+    -moz-transition: all linear 0.3s;
+    -ms-transition: all linear 0.3s;
+    -o-transition: all linear 0.3s;
+}
+}
+

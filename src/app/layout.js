@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Orbitron } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -6,8 +6,8 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const orbitron = Orbitron ({
+  variable: "--font-orbitron",
   subsets: ["latin"],
 });
 
@@ -20,8 +20,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${orbitron.variable} antialiased`}
       >
+          <div className="container h-full absolute bg-transparent left-1/2 top-0 -translate-x-1/2 line_left line_right -z-1"></div>
         {children}
       </body>
     </html>
